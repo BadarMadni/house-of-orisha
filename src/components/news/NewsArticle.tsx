@@ -22,9 +22,9 @@ export function NewsArticle({ item, more }: NewsArticleProps) {
         <div className="mx-auto max-w-4xl px-6">
           {item.image && (
             <FadeIn>
-              {/* Full image, never cropped — portrait covers and wide banners both fit */}
+              {/* 16:9 frame — same ratio as the cards, so a 1920×1080 image fits both exactly */}
               <CornerFrame className="relative mx-auto -mt-4 overflow-hidden bg-charcoal/60 shadow-[0_20px_60px_rgba(0,0,0,0.7)]">
-                <div className="relative h-[55vh] max-h-[640px] min-h-[280px] w-full">
+                <div className="relative aspect-video w-full">
                   <Image src={item.image} alt="" fill className="scale-110 object-cover opacity-30 blur-xl" sizes="100vw" aria-hidden />
                   <Image src={item.image} alt={item.title} fill priority className="object-contain" sizes="(max-width: 896px) 100vw, 896px" />
                 </div>

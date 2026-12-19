@@ -17,9 +17,11 @@ interface FileUploadProps {
   required?: boolean
   error?: string
   onChange?: (url: string) => void
+  /** Extra guidance shown before the file-type rule, e.g. recommended size. */
+  hint?: string
 }
 
-export function FileUpload({ kind, name, label, defaultValue, required, error, onChange }: FileUploadProps) {
+export function FileUpload({ kind, name, label, defaultValue, required, error, onChange, hint }: FileUploadProps) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [url, setUrl] = useState(defaultValue ?? "")
@@ -53,7 +55,7 @@ export function FileUpload({ kind, name, label, defaultValue, required, error, o
   const uploading = progress !== null
 
   return (
-    <FieldShell id={id} label={label} required={required} hint={rule.label} error={uploadError ?? error}>
+    <FieldShell id={id} label={label} required={required} hint={hint ? `${hint} · ${rule.label}` : rule.label} error={uploadError ?? error}>
       {name && <input type="hidden" name={name} value={url} />}
       <div className="flex flex-col gap-3 rounded-md border border-dashed border-ash bg-charcoal/60 p-3 sm:flex-row sm:items-center sm:p-4">
         {url && <MediaPreview kind={kind} url={url} alt={label} />}

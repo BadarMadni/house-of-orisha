@@ -50,7 +50,7 @@ export function AnnouncementForm({ action, announcement, today }: AnnouncementFo
       </FormSection>
 
       <FormSection title="Image">
-        <FileUpload kind="image" name="featuredImage" label="Featured Image" defaultValue={announcement?.featuredImage} error={err("featuredImage")} />
+        <FileUpload kind="image" name="featuredImage" label="Featured Image" hint="Best size: 1920 × 1080 px (16:9 landscape)" defaultValue={announcement?.featuredImage} error={err("featuredImage")} />
       </FormSection>
 
       <FormSection title="Visibility">

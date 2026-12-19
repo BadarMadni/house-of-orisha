@@ -14,7 +14,7 @@ export function NewsCard({ item }: { item: PublicAnnouncement }) {
     <Link href={`/news/${item.slug}`} className="group block h-full">
       <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.4 }} className="h-full">
         <CornerFrame className="flex h-full flex-col overflow-hidden bg-charcoal/40">
-          <div className="relative aspect-[16/10] overflow-hidden bg-obsidian">
+          <div className="relative aspect-video overflow-hidden bg-obsidian">
             <Image
               src={item.image ?? FALLBACK_IMAGE}
               alt={item.image ? item.title : ""}
