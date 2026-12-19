@@ -63,7 +63,7 @@ const PasswordSchema = z
     token: z.string().max(100),
     password: z
       .string()
-      .min(12, "Use at least 12 characters")
+      .min(8, "Use at least 8 characters")
       .refine((v) => new TextEncoder().encode(v).length <= 72, "Password is too long (max 72 bytes)"),
     confirm: z.string(),
   })

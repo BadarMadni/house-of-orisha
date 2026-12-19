@@ -25,7 +25,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         type="password"
         autoComplete="new-password"
         required
-        hint="At least 12 characters"
+        hint="At least 8 characters"
         error={state.fieldErrors?.password}
       />
       <AdminInput
