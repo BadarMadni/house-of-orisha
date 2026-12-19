@@ -8,7 +8,6 @@ export const MusicSchema = z.object({
   category: z.string().min(1, "Category is required").max(120),
   relatedProject: z.string().max(200).optional(),
   audioFile: mediaUrl.optional(),
-  coverArt: mediaUrl.optional(),
   duration: z
     .string()
     .regex(/^\d{1,2}:\d{2}$/, "Use m:ss format, e.g. 3:45")
@@ -30,7 +29,6 @@ export function parseMusicForm(fd: FormData) {
     category: text(fd, "category"),
     relatedProject: optional(fd, "relatedProject"),
     audioFile: optional(fd, "audioFile"),
-    coverArt: optional(fd, "coverArt"),
     duration: optional(fd, "duration"),
     featured: checkbox(fd, "featured"),
     published: checkbox(fd, "published"),

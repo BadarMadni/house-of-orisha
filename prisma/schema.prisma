@@ -49,7 +49,6 @@ model Music {
   category       String
   relatedProject String?
   audioFile      String?
-  coverArt       String?
   duration       String?
   featured       Boolean     @default(false)
   published      Boolean     @default(true)

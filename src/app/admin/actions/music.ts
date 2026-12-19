@@ -25,7 +25,6 @@ function toData({ bookIds, orishaIds, ...rest }: MusicInput) {
     ...rest,
     relatedProject: rest.relatedProject ?? null,
     audioFile: rest.audioFile ?? null,
-    coverArt: rest.coverArt ?? null,
     duration: rest.duration ?? null,
     books: { create: bookIds.map((bookId) => ({ bookId })) },
     orishas: { create: orishaIds.map((orishaId) => ({ orishaId })) },

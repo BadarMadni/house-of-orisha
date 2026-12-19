@@ -15,7 +15,6 @@ export interface MusicFormValues {
   category: string
   relatedProject: string | null
   audioFile: string | null
-  coverArt: string | null
   duration: string | null
   featured: boolean
   published: boolean
@@ -59,9 +58,8 @@ export function MusicForm({ action, track, books, orishas }: MusicFormProps) {
         </datalist>
       </FormSection>
 
-      <FormSection title="Media">
+      <FormSection title="Audio">
         <FileUpload kind="audio" name="audioFile" label="Audio File" defaultValue={track?.audioFile} error={err("audioFile")} />
-        <FileUpload kind="image" name="coverArt" label="Cover Art" defaultValue={track?.coverArt} error={err("coverArt")} />
       </FormSection>
 
       <FormSection title="Connections">

@@ -11,7 +11,7 @@ export async function MusicList() {
   await requireAdmin()
   const tracks = await prisma.music.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
-    select: { id: true, title: true, category: true, coverArt: true, audioFile: true, published: true, featured: true },
+    select: { id: true, title: true, category: true, audioFile: true, published: true, featured: true },
   })
 
   if (tracks.length === 0) {
@@ -27,7 +27,6 @@ export async function MusicList() {
           id: t.id,
           title: t.title,
           subtitle: t.category,
-          image: t.coverArt,
           icon: <Music2 className="h-5 w-5 text-gold/60" aria-hidden />,
           badges,
           editHref: `/admin/music/${t.id}`,
