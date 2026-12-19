@@ -12,8 +12,11 @@ model Admin {
   email        String    @unique
   passwordHash String
   name         String
+  /// SHA-256 hash of the emailed reset token (raw token is never stored)
   resetToken   String?   @unique
   resetExpires DateTime?
+  /// Bumped on password change — invalidates every existing session
+  sessionVersion Int     @default(0)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 }

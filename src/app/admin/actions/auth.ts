@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs"
 import { z } from "zod"
 import { prisma } from "@/lib/prisma"
 import { createSession, destroySession } from "@/lib/auth/session"
-import { clearAttempts, isRateLimited, recordFailedAttempt } from "@/lib/auth/rate-limit"
+import { clearAttempts, clientIp, isRateLimited, recordAttempt } from "@/lib/auth/rate-limit"
 
 export interface LoginState {
   error?: string
@@ -30,8 +30,7 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   if (!parsed.success) return { error: GENERIC_ERROR }
 
   const { email, password } = parsed.data
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local"
-  const key = `${email}|${ip}`
+  const key = `login:${email}|${clientIp(await headers())}`
 
   if (await isRateLimited(key)) {
     return { error: "Too many attempts. Please wait 15 minutes and try again." }
@@ -41,7 +40,7 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const valid = await bcrypt.compare(password, admin?.passwordHash ?? DUMMY_HASH)
 
   if (!admin || !valid) {
-    await recordFailedAttempt(key)
+    await recordAttempt(key)
     return { error: GENERIC_ERROR }
   }
 

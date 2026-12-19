@@ -8,6 +8,8 @@ export const SESSION_TTL_SECONDS = 60 * 60 * 8 // 8 hours
 export interface AdminClaims {
   sub: string
   email: string
+  /** Must match Admin.sessionVersion — bumped on password reset */
+  ver: number
 }
 
 function secretKey() {
@@ -19,7 +21,7 @@ function secretKey() {
 }
 
 export async function signSession(claims: AdminClaims) {
-  return new SignJWT({ email: claims.email })
+  return new SignJWT({ email: claims.email, ver: claims.ver })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(claims.sub)
     .setIssuedAt()
@@ -37,8 +39,9 @@ export async function verifySession(token: string | undefined): Promise<AdminCla
       issuer: "house-of-orisha",
       audience: "hoo-admin",
     })
-    if (typeof payload.sub !== "string" || typeof payload.email !== "string") return null
-    return { sub: payload.sub, email: payload.email }
+    const { sub, email, ver } = payload
+    if (typeof sub !== "string" || typeof email !== "string" || typeof ver !== "number") return null
+    return { sub, email, ver }
   } catch {
     return null
   }

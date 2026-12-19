@@ -4,6 +4,8 @@ import { useActionState } from "react"
 import { loginAction, type LoginState } from "@/app/admin/actions/auth"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminButton } from "@/components/admin/ui/AdminButton"
+import { AuthLink } from "./AuthLink"
+import { AuthNotice } from "./AuthNotice"
 
 const initialState: LoginState = {}
 
@@ -29,15 +31,15 @@ export function LoginForm() {
         placeholder="••••••••"
       />
 
-      {state.error && (
-        <p role="alert" className="rounded-md border border-crimson/40 bg-crimson/10 px-3 py-2 text-sm text-crimson">
-          {state.error}
-        </p>
-      )}
+      {state.error && <AuthNotice tone="error">{state.error}</AuthNotice>}
 
       <AdminButton type="submit" loading={pending} className="w-full">
         {pending ? "Signing in…" : "Sign In"}
       </AdminButton>
+
+      <div className="text-center">
+        <AuthLink href="/admin/forgot-password">Forgot password?</AuthLink>
+      </div>
     </form>
   )
 }
