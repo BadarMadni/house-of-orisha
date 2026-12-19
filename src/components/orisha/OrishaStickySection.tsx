@@ -6,14 +6,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-mot
 import { useState } from "react"
 import { CornerFrame } from "@/components/ui/CornerFrame"
 
-interface Orisha {
-  name: string
-  title: string
-  domain: string
-  image: string
-  description: string
-  number: string
-}
+import type { OrishaProfile as Orisha } from "@/types/content"
 
 export function OrishaStickySection({ orishas }: { orishas: Orisha[] }) {
   const containerRef = useRef<HTMLDivElement>(null)

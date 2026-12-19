@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  /// SHA-256 hash of the emailed reset token (raw token is never stored)
+  resetToken   String?   @unique
+  resetExpires DateTime?
+  /// Bumped on password change — invalidates every existing session
+  sessionVersion Int     @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Book {
+  id               String        @id @default(cuid())
+  title            String
+  slug             String        @unique
+  subtitle         String?
+  tagline          String?
+  series           String?
+  bookNumber       String?
+  author           String        @default("Oriyomi Ismail")
+  genre            String
+  description      String
+  coverImage       String
+  amazonLink       String?
+  luluLink         String?
+  featured         Boolean       @default(false)
+  published        Boolean       @default(true)
+  sortOrder        Int           @default(0)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  orishas          BookOrisha[]
+  music            BookMusic[]
+  films            Film[]
+}
+
+model Music {
+  id             String      @id @default(cuid())
+  title          String
+  slug           String      @unique
+  category       String
+  relatedProject String?
+  audioFile      String?
+  duration       String?
+  featured       Boolean     @default(false)
+  published      Boolean     @default(true)
+  sortOrder      Int         @default(0)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  books          BookMusic[]
+  orishas        OrishaMusic[]
+}
+
+model Film {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  description   String
+  videoUrl      String
+  posterImage   String
+  status        String   @default("Released")
+  relatedBookId String?
+  relatedBook   Book?    @relation(fields: [relatedBookId], references: [id], onDelete: SetNull)
+  published     Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  awards        Award[]
+}
+
+model Award {
+  id           String  @id @default(cuid())
+  filmId       String
+  film         Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  title        String
+  organisation String
+  image        String?
+  year         Int?
+  featured     Boolean @default(false)
+  sortOrder    Int     @default(0)
+}
+
+model Orisha {
+  id           String          @id @default(cuid())
+  name         String
+  slug         String          @unique
+  epithet      String
+  description  String
+  profileImage String
+  domain       String?
+  numeral      String?
+  summary      String?
+  featured     Boolean         @default(false)
+  sortOrder    Int             @default(0)
+  published    Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  books        BookOrisha[]
+  music        OrishaMusic[]
+}
+
+model BookOrisha {
+  bookId   String
+  orishaId String
+  book     Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  orisha   Orisha @relation(fields: [orishaId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, orishaId])
+}
+
+model BookMusic {
+  bookId  String
+  musicId String
+  book    Book  @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  music   Music @relation(fields: [musicId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, musicId])
+}
+
+model OrishaMusic {
+  orishaId String
+  musicId  String
+  orisha   Orisha @relation(fields: [orishaId], references: [id], onDelete: Cascade)
+  music    Music  @relation(fields: [musicId], references: [id], onDelete: Cascade)
+
+  @@id([orishaId, musicId])
+}
+
+model Announcement {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  content       String
+  featuredImage String?
+  category      String
+  publishDate   DateTime
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model RadioSettings {
+  id          String   @id @default("singleton")
+  streamUrl   String
+  stationName String
+  tagline     String
+  enabled     Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}

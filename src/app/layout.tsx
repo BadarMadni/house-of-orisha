@@ -1,9 +1,6 @@
 import type { Metadata } from "next"
 import { Inter, Cinzel } from "next/font/google"
 import "./globals.css"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
-import { SmoothScroll } from "@/components/providers/SmoothScroll"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,11 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${cinzel.variable}`}>
       <body className="min-h-screen antialiased">
-        <SmoothScroll>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </SmoothScroll>
+        {children}
       </body>
     </html>
   )

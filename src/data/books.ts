@@ -1,20 +1,8 @@
 import { R2_BASE } from "@/lib/constants"
 
-export interface Book {
-  slug: string
-  title: string
-  subtitle?: string
-  tagline?: string
-  series?: string
-  bookNumber?: string
-  author: string
-  genre: string
-  cover: string
-  amazonLink: string
-  luluLink?: string
-  shortDescription: string
-  featured?: boolean
-}
+import type { Book } from "@/types/content"
+
+export type { Book }
 
 export const books: Book[] = [
   {

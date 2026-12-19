@@ -1,13 +1,8 @@
 import { R2_BASE } from "@/lib/constants"
 
-export interface Track {
-  slug: string
-  title: string
-  category: string
-  relatedProject?: string
-  audioSrc?: string
-  duration?: string
-}
+import type { Track } from "@/types/content"
+
+export type { Track }
 
 export const tracks: Track[] = [
   {

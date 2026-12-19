@@ -9,9 +9,9 @@ import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { CornerFrame } from "@/components/ui/CornerFrame"
 import { MusicTrackCard } from "@/components/home/MusicTrackCard"
-import { tracks } from "@/data/music"
+import type { Track } from "@/types/content"
 
-export function MusicSection() {
+export function MusicSection({ tracks }: { tracks: Track[] }) {
   const [playing, setPlaying] = useState<string | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 

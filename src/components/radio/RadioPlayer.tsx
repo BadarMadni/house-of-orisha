@@ -5,7 +5,6 @@ import { motion } from "framer-motion"
 import Hls from "hls.js"
 import { CornerFrame } from "@/components/ui/CornerFrame"
 
-const HLS_URL = "https://api.nobexradio.com/hls/hoorradio/playlist.m3u8"
 const NOW_PLAYING_URL = "https://api.nobexradio.com/public/stations/hoorradio/now-playing"
 const NOBEX_URL = "https://www.nobexradio.com/radio/ns-hoorradio/hoor-radio"
 
@@ -15,7 +14,7 @@ interface NowPlaying {
   artwork?: string
 }
 
-export function RadioPlayer() {
+export function RadioPlayer({ streamUrl: HLS_URL }: { streamUrl: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const hlsRef = useRef<Hls | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -61,7 +60,7 @@ export function RadioPlayer() {
       audio.src = HLS_URL
       audio.play().catch(() => setIsPlaying(false))
     }
-  }, [])
+  }, [HLS_URL])
 
   const togglePlay = () => {
     if (isPlaying) {

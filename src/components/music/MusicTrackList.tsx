@@ -2,9 +2,9 @@
 
 import { useState, useRef } from "react"
 import { motion } from "framer-motion"
-import { tracks } from "@/data/music"
+import type { Track } from "@/types/content"
 
-export function MusicTrackList() {
+export function MusicTrackList({ tracks }: { tracks: Track[] }) {
   const [playing, setPlaying] = useState<string | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 

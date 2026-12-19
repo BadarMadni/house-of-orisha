@@ -6,10 +6,9 @@ import { motion } from "framer-motion"
 import { RevealText } from "@/components/ui/RevealText"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { CornerFrame } from "@/components/ui/CornerFrame"
-import { books } from "@/data/books"
+import type { Book } from "@/types/content"
 
-export function FeaturedBooks() {
-  const featured = books.filter((b) => b.featured)
+export function FeaturedBooks({ books: featured }: { books: Book[] }) {
   const hero = featured[0]
   const rest = featured.slice(1)
 
