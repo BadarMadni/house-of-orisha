@@ -33,7 +33,7 @@ interface MusicFormProps {
 }
 
 export function MusicForm({ action, track, books, orishas }: MusicFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action)
+  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/music")
   const v = (x: string | null | undefined) => x ?? ""
 
   return (

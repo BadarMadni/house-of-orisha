@@ -39,7 +39,7 @@ interface BookFormProps {
 }
 
 export function BookForm({ action, book, orishas, music }: BookFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action)
+  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/books")
   const v = (x: string | null | undefined) => x ?? ""
 
   return (

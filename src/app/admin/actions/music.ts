@@ -1,7 +1,6 @@
 "use server"
 
 import { revalidatePath, updateTag } from "next/cache"
-import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { fromZodError, type FormState } from "@/lib/admin/form-state"
@@ -43,7 +42,7 @@ export async function createMusic(_prev: FormState, fd: FormData): Promise<FormS
     throw e
   }
   revalidateMusic()
-  redirect("/admin/music")
+  return { ok: true, message: `"${parsed.data.title}" created` }
 }
 
 export async function updateMusic(id: string, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -65,7 +64,7 @@ export async function updateMusic(id: string, _prev: FormState, fd: FormData): P
     throw e
   }
   revalidateMusic()
-  redirect("/admin/music")
+  return { ok: true, message: `"${parsed.data.title}" saved` }
 }
 
 export async function deleteMusic(id: string): Promise<{ error?: string }> {

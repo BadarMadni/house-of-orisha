@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react"
 import { Trash2 } from "lucide-react"
+import { useToast } from "@/components/admin/toast/ToastProvider"
 
 interface DeleteButtonProps {
   label: string
@@ -11,8 +12,21 @@ interface DeleteButtonProps {
 /** Two-step inline confirm — no browser dialogs, works on touch. */
 export function DeleteButton({ label, action }: DeleteButtonProps) {
   const [confirming, setConfirming] = useState(false)
-  const [error, setError] = useState<string>()
   const [pending, startTransition] = useTransition()
+  const toast = useToast()
+
+  function handleDelete() {
+    startTransition(async () => {
+      try {
+        const res = await action()
+        if (res && res.error) toast.error(`Could not delete "${label}": ${res.error}`)
+        else toast.success(`"${label}" deleted`)
+      } catch {
+        toast.error(`Could not delete "${label}". Please try again.`)
+      }
+      setConfirming(false)
+    })
+  }
 
   if (!confirming) {
     return (
@@ -32,15 +46,7 @@ export function DeleteButton({ label, action }: DeleteButtonProps) {
       <button
         type="button"
         disabled={pending}
-        onClick={() =>
-          startTransition(async () => {
-            const res = await action()
-            if (res && res.error) {
-              setError(res.error)
-              setConfirming(false)
-            }
-          })
-        }
+        onClick={handleDelete}
         className="inline-flex min-h-10 items-center rounded-md bg-crimson px-3 text-xs font-semibold text-bone disabled:opacity-50"
       >
         {pending ? "Deleting…" : "Delete"}
@@ -53,7 +59,6 @@ export function DeleteButton({ label, action }: DeleteButtonProps) {
       >
         Cancel
       </button>
-      {error && <span role="alert" className="text-xs text-crimson">{error}</span>}
     </div>
   )
 }

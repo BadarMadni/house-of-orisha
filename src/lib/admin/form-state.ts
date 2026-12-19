@@ -2,6 +2,9 @@ import type { ZodError } from "zod"
 
 /** Shape returned by every admin create/update server action. */
 export interface FormState {
+  /** Set on success — the client shows a toast and navigates. */
+  ok?: boolean
+  message?: string
   error?: string
   fieldErrors?: Record<string, string>
 }

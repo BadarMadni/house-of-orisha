@@ -6,6 +6,7 @@ import { UPLOAD_RULES, type UploadKind } from "@/lib/upload-rules"
 import { FieldShell } from "./FieldShell"
 import { MediaPreview } from "./MediaPreview"
 import { uploadFile } from "./upload-file"
+import { useToast } from "@/components/admin/toast/ToastProvider"
 
 interface FileUploadProps {
   kind: UploadKind
@@ -23,6 +24,7 @@ export function FileUpload({ kind, name, label, defaultValue, required, error }:
   const [progress, setProgress] = useState<number | null>(null)
   const [uploadError, setUploadError] = useState<string>()
   const rule = UPLOAD_RULES[kind]
+  const toast = useToast()
 
   async function handleFile(file: File | undefined) {
     if (!file) return
@@ -30,8 +32,11 @@ export function FileUpload({ kind, name, label, defaultValue, required, error }:
     setProgress(0)
     try {
       setUrl(await uploadFile(kind, file, setProgress))
+      toast.success(`${label} uploaded — remember to save`)
     } catch (e) {
-      setUploadError(e instanceof Error ? e.message : "Upload failed")
+      const message = e instanceof Error ? e.message : "Upload failed"
+      setUploadError(message)
+      toast.error(`${label} upload failed: ${message}`)
     } finally {
       setProgress(null)
       if (inputRef.current) inputRef.current.value = ""
