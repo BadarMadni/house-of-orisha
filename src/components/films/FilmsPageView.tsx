@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/PageHero"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { FilmVideo } from "@/components/films/FilmVideo"
+import { ReadBookLink } from "@/components/films/ReadBookLink"
 import type { PublicFilm } from "@/types/content"
 
 export function FilmsPageView({ films }: { films: PublicFilm[] }) {
@@ -63,6 +64,8 @@ export function FilmsPageView({ films }: { films: PublicFilm[] }) {
                     ))}
                   </div>
                 )}
+
+                {film.relatedBook && <ReadBookLink book={film.relatedBook} />}
               </FadeIn>
             </div>
           ))}

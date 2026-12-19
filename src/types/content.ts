@@ -42,6 +42,8 @@ export interface PublicFilm {
   video: string
   status: string
   awards: FilmAward[]
+  /** Published book this film is adapted from, if any */
+  relatedBook?: { slug: string; title: string }
 }
 
 /** Full character profile — The Chambers page. */

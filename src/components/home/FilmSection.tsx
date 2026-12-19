@@ -7,6 +7,7 @@ import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { CornerFrame } from "@/components/ui/CornerFrame"
 import { FilmVideo } from "@/components/films/FilmVideo"
+import { ReadBookLink } from "@/components/films/ReadBookLink"
 import type { FilmAward, PublicFilm } from "@/types/content"
 
 interface FilmSectionProps {
@@ -131,6 +132,8 @@ export function FilmSection({ spotlight }: FilmSectionProps) {
                 ))}
               </div>
               )}
+
+              {film.relatedBook && <ReadBookLink book={film.relatedBook} />}
             </div>
           </FadeIn>
         </div>

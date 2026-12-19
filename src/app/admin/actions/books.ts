@@ -16,6 +16,7 @@ const SLUG_TAKEN: FormState = {
 /** Expire cached public book data so the site shows changes immediately. */
 function revalidateBooks() {
   updateTag(CONTENT_TAGS.books)
+  updateTag(CONTENT_TAGS.films) // films show a "Read the Book" link to these books
   revalidatePath("/admin/books")
 }
 

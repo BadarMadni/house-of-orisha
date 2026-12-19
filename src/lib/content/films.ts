@@ -19,7 +19,10 @@ export async function getPublishedFilms(): Promise<PublicFilm[]> {
   const rows = await prisma.film.findMany({
     where: { published: true },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-    include: { awards: { orderBy: { sortOrder: "asc" } } },
+    include: {
+      awards: { orderBy: { sortOrder: "asc" } },
+      relatedBook: { select: { slug: true, title: true, published: true } },
+    },
   })
 
   return rows.map((f) => ({
@@ -29,6 +32,8 @@ export async function getPublishedFilms(): Promise<PublicFilm[]> {
     video: f.videoUrl,
     status: f.status,
     awards: f.awards.map(toAward),
+    // Only link to books visitors can actually open
+    relatedBook: f.relatedBook?.published ? { slug: f.relatedBook.slug, title: f.relatedBook.title } : undefined,
   }))
 }
 
