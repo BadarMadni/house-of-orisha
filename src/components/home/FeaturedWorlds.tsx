@@ -8,39 +8,9 @@ import { RevealText } from "@/components/ui/RevealText"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { CornerFrame } from "@/components/ui/CornerFrame"
+import type { OrishaCard } from "@/types/content"
 
-const orishaWorlds = [
-  {
-    name: "Sàngó",
-    title: "The Thunder King",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/characters/sango-warrior-rain.png",
-    description: "God of Thunder, Lightning, and Justice",
-    number: "I",
-  },
-  {
-    name: "Ògún",
-    title: "The God of Iron",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/books/god-of-iron-book-1.jpg",
-    description: "Path-Opener, Builder, Warrior of Creation",
-    number: "II",
-  },
-  {
-    name: "Ọya",
-    title: "The Wind Queen",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/books/god-of-iron-book-2.jpg",
-    description: "Goddess of Wind, Change, and Transformation",
-    number: "III",
-  },
-  {
-    name: "The Diviner",
-    title: "Keeper of Wisdom",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/characters/babalawo-diviner.png",
-    description: "Guardian of Ifá, Reader of Destiny",
-    number: "IV",
-  },
-]
-
-export function FeaturedWorlds() {
+export function FeaturedWorlds({ orishas: orishaWorlds }: { orishas: OrishaCard[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,

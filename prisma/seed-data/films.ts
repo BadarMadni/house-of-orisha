@@ -15,11 +15,13 @@ export const seedFilms = [
         organisation: "World Class Film Awards",
         title: "Winner — Best Feature Screenplay",
         image: `${R2}/images/awards/world-class-film-laurel.jpg`,
+        featured: true,
       },
       {
         organisation: "Rohip International Film Festival",
         title: "Winner — Best Feature Script / Screenplay",
         image: `${R2}/images/awards/rohip-sango-certificate.png`,
+        featured: true,
       },
       {
         organisation: "Indie Gathering International Film Festival",

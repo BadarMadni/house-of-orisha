@@ -6,6 +6,7 @@ import { RevealText } from "@/components/ui/RevealText"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { RadioPlayer } from "@/components/radio/RadioPlayer"
+import type { RadioConfig } from "@/types/content"
 
 const FREQ_BARS = Array.from({ length: 32 }, (_, i) => ({
   id: i,
@@ -13,7 +14,9 @@ const FREQ_BARS = Array.from({ length: 32 }, (_, i) => ({
   delay: (i * 0.06) % 1.8,
 }))
 
-export function HoorRadioSection() {
+export function HoorRadioSection({ radio }: { radio: RadioConfig }) {
+  if (!radio.enabled) return null
+
   return (
     <section className="relative overflow-hidden bg-[#080A10]/80 py-20">
       {/* Background */}
@@ -83,7 +86,7 @@ export function HoorRadioSection() {
           </RevealText>
           <FadeIn delay={0.3} direction="up">
             <p className="mx-auto mt-4 font-[family-name:var(--font-cinzel)] text-sm tracking-[0.2em] text-bone/40 sm:text-base">
-              Your Music. Your Stories. Your World.
+              {radio.tagline}
             </p>
           </FadeIn>
           <GoldDivider className="mt-8" />
@@ -92,7 +95,7 @@ export function HoorRadioSection() {
         {/* Player + Info */}
         <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[1fr_1.2fr] md:items-center">
           <FadeIn direction="up">
-            <RadioPlayer />
+            <RadioPlayer streamUrl={radio.streamUrl} />
           </FadeIn>
 
           <FadeIn delay={0.2} direction="up">

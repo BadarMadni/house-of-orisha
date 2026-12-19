@@ -10,14 +10,16 @@ import { useToast } from "@/components/admin/toast/ToastProvider"
 
 interface FileUploadProps {
   kind: UploadKind
-  name: string
+  /** Omit when the value is managed by a parent via onChange. */
+  name?: string
   label: string
   defaultValue?: string | null
   required?: boolean
   error?: string
+  onChange?: (url: string) => void
 }
 
-export function FileUpload({ kind, name, label, defaultValue, required, error }: FileUploadProps) {
+export function FileUpload({ kind, name, label, defaultValue, required, error, onChange }: FileUploadProps) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [url, setUrl] = useState(defaultValue ?? "")
@@ -26,12 +28,17 @@ export function FileUpload({ kind, name, label, defaultValue, required, error }:
   const rule = UPLOAD_RULES[kind]
   const toast = useToast()
 
+  function update(next: string) {
+    setUrl(next)
+    onChange?.(next)
+  }
+
   async function handleFile(file: File | undefined) {
     if (!file) return
     setUploadError(undefined)
     setProgress(0)
     try {
-      setUrl(await uploadFile(kind, file, setProgress))
+      update(await uploadFile(kind, file, setProgress))
       toast.success(`${label} uploaded — remember to save`)
     } catch (e) {
       const message = e instanceof Error ? e.message : "Upload failed"
@@ -47,7 +54,7 @@ export function FileUpload({ kind, name, label, defaultValue, required, error }:
 
   return (
     <FieldShell id={id} label={label} required={required} hint={rule.label} error={uploadError ?? error}>
-      <input type="hidden" name={name} value={url} />
+      {name && <input type="hidden" name={name} value={url} />}
       <div className="flex flex-col gap-3 rounded-md border border-dashed border-ash bg-charcoal/60 p-3 sm:flex-row sm:items-center sm:p-4">
         {url && <MediaPreview kind={kind} url={url} alt={label} />}
 
@@ -71,7 +78,7 @@ export function FileUpload({ kind, name, label, defaultValue, required, error }:
           {url && !uploading && !required && (
             <button
               type="button"
-              onClick={() => setUrl("")}
+              onClick={() => update("")}
               className="inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-sm text-bone/50 hover:text-crimson"
             >
               <Trash2 className="h-4 w-4" aria-hidden /> Remove

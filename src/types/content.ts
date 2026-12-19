@@ -25,3 +25,47 @@ export interface Track {
   audioSrc?: string
   duration?: string
 }
+
+export interface FilmAward {
+  /** Awarding organisation, e.g. "World Class Film Awards" */
+  name: string
+  /** Exact award wording, e.g. "Winner — Best Feature Screenplay" */
+  achievement: string
+  image?: string
+}
+
+export interface PublicFilm {
+  title: string
+  description: string
+  poster: string
+  /** MP4 / R2 URL, or a YouTube / Vimeo link */
+  video: string
+  status: string
+  awards: FilmAward[]
+}
+
+/** Full character profile — The Chambers page. */
+export interface OrishaProfile {
+  name: string
+  title: string
+  domain: string
+  image: string
+  description: string
+  number: string
+}
+
+/** Homepage "Worlds" card. */
+export interface OrishaCard {
+  name: string
+  title: string
+  image: string
+  description: string
+  number: string
+}
+
+export interface RadioConfig {
+  streamUrl: string
+  stationName: string
+  tagline: string
+  enabled: boolean
+}

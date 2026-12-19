@@ -7,17 +7,26 @@ import { HoorRadioSection } from "@/components/home/HoorRadioSection"
 import { NewsletterSection } from "@/components/home/NewsletterSection"
 import { getFeaturedBooks } from "@/lib/content/books"
 import { getPublishedTracks } from "@/lib/content/music"
+import { getFeaturedOrishas } from "@/lib/content/orisha"
+import { getFilmSpotlight } from "@/lib/content/films"
+import { getRadioSettings } from "@/lib/content/radio"
 
 export default async function Home() {
-  const [featuredBooks, tracks] = await Promise.all([getFeaturedBooks(), getPublishedTracks()])
+  const [orishas, featuredBooks, radio, spotlight, tracks] = await Promise.all([
+    getFeaturedOrishas(),
+    getFeaturedBooks(),
+    getRadioSettings(),
+    getFilmSpotlight(),
+    getPublishedTracks(),
+  ])
 
   return (
     <>
       <HeroSection />
-      <FeaturedWorlds />
+      <FeaturedWorlds orishas={orishas} />
       <FeaturedBooks books={featuredBooks} />
-      <HoorRadioSection />
-      <FilmSection />
+      <HoorRadioSection radio={radio} />
+      <FilmSection spotlight={spotlight} />
       <MusicSection tracks={tracks} />
       <NewsletterSection />
     </>

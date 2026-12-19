@@ -6,7 +6,7 @@ import { createPresignedUpload } from "@/lib/r2"
 import { validateUpload } from "@/lib/upload-rules"
 
 const Schema = z.object({
-  kind: z.enum(["image", "audio"]),
+  kind: z.enum(["image", "audio", "video"]),
   contentType: z.string().max(100),
   size: z.number().int().positive(),
 })

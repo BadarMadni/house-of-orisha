@@ -11,6 +11,8 @@ export const seedOrishas = [
     description:
       "Born of lightning into the royal house of Ọ̀yọ́. A warrior prince whose power commands the storm itself. His legend would outlive an empire.",
     numeral: "I",
+    featured: true,
+    summary: "God of Thunder, Lightning, and Justice",
   },
   {
     slug: "ogun",
@@ -21,6 +23,8 @@ export const seedOrishas = [
     description:
       "Path-opener, builder, warrior of creation. He walks into wilderness and raises civilization. Iron is his language, the forge his temple.",
     numeral: "II",
+    featured: true,
+    summary: "Path-Opener, Builder, Warrior of Creation",
   },
   {
     slug: "oya",
@@ -31,6 +35,8 @@ export const seedOrishas = [
     description:
       "Fierce, untamed, carrying a wind that refuses to belong to anyone. She challenges the storm and carves her own path through destiny.",
     numeral: "III",
+    featured: true,
+    summary: "Goddess of Wind, Change, and Transformation",
   },
   {
     slug: "the-diviner",
@@ -41,6 +47,8 @@ export const seedOrishas = [
     description:
       "Guardian of Ifá, reader of destiny, keeper of the wisdom that holds the world in balance. He sees the patterns others cannot.",
     numeral: "IV",
+    featured: true,
+    summary: "Guardian of Ifá, Reader of Destiny",
   },
   {
     slug: "kangiba",

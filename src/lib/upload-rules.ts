@@ -1,6 +1,6 @@
 /** Shared (client + server) upload limits. Server re-validates everything. */
 
-export type UploadKind = "image" | "audio"
+export type UploadKind = "image" | "audio" | "video"
 
 interface UploadRule {
   folder: string
@@ -35,6 +35,17 @@ export const UPLOAD_RULES: Record<UploadKind, UploadRule> = {
     },
     accept: "audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav",
     label: "MP3, M4A or WAV — max 40 MB",
+  },
+  video: {
+    folder: "videos",
+    maxBytes: 300 * 1024 * 1024,
+    types: {
+      "video/mp4": "mp4",
+      "video/webm": "webm",
+      "video/quicktime": "mov",
+    },
+    accept: "video/mp4,video/webm,video/quicktime",
+    label: "MP4, WebM or MOV — max 300 MB",
   },
 }
 

@@ -9,6 +9,17 @@ interface MediaPreviewProps {
 }
 
 export function MediaPreview({ kind, url, alt }: MediaPreviewProps) {
+  if (kind === "video") {
+    return (
+      <video
+        controls
+        preload="metadata"
+        src={url}
+        className="aspect-video w-full max-w-xs rounded border border-ash bg-obsidian"
+      />
+    )
+  }
+
   if (kind === "audio") {
     return (
       <div className="flex w-full items-center gap-3">

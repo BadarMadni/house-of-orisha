@@ -6,21 +6,19 @@ import { RevealText } from "@/components/ui/RevealText"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { GoldDivider } from "@/components/ui/GoldDivider"
 import { CornerFrame } from "@/components/ui/CornerFrame"
+import { FilmVideo } from "@/components/films/FilmVideo"
+import type { FilmAward, PublicFilm } from "@/types/content"
 
-const awards = [
-  {
-    name: "World Class Film Awards",
-    achievement: "Winner — Best Feature Screenplay",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/awards/world-class-film-laurel.jpg",
-  },
-  {
-    name: "Rohip International Film Festival",
-    achievement: "Winner — Best Feature Script / Screenplay",
-    image: "https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/awards/rohip-sango-certificate.png",
-  },
-]
+interface FilmSectionProps {
+  spotlight: { film: PublicFilm; awards: FilmAward[] } | null
+}
 
-export function FilmSection() {
+export function FilmSection({ spotlight }: FilmSectionProps) {
+  if (!spotlight) return null
+  const { film, awards } = spotlight
+  const [heading, ...rest] = film.title.split(":")
+  const subheading = rest.join(":").trim()
+
   return (
     <section className="relative overflow-hidden py-20 bg-[#110A0A]/80">
       {/* Dark crimson tinted background */}
@@ -68,15 +66,7 @@ export function FilmSection() {
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <FadeIn direction="up">
             <CornerFrame className="aspect-video overflow-hidden bg-obsidian">
-              <video
-                className="h-full w-full object-cover"
-                poster="https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/images/books/sango-poster-awards.png"
-                controls
-                preload="metadata"
-                playsInline
-              >
-                <source src="https://pub-af61dd960fbb4f08be7eaa4526d2b2ac.r2.dev/videos/thunder-king-clip.mp4" type="video/mp4" />
-              </video>
+              <FilmVideo src={film.video} poster={film.poster} title={film.title} />
             </CornerFrame>
             <div className="mt-4 flex items-center gap-3 justify-center">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/15" />
@@ -89,37 +79,37 @@ export function FilmSection() {
             <div className="space-y-6">
               <div>
                 <p className="font-[family-name:var(--font-cinzel)] text-[10px] tracking-[0.35em] uppercase text-gold/60">
-                  Award-Winning Screenplay
+                  {awards.length > 0 ? "Award-Winning Screenplay" : film.status}
                 </p>
                 <h3 className="mt-3 font-[family-name:var(--font-cinzel)] text-3xl font-bold text-bone md:text-4xl">
-                  SÀNGÓ
+                  {heading}
                 </h3>
-                <p className="mt-1 font-[family-name:var(--font-cinzel)] text-sm text-bone/60">
-                  The Thunder-King Chronicles
+                {subheading && (
+                  <p className="mt-1 font-[family-name:var(--font-cinzel)] text-sm text-bone/60">
+                  {subheading}
                 </p>
+                )}
               </div>
 
               <div className="h-px w-16 bg-gradient-to-r from-gold/50 to-transparent" />
 
-              <p className="leading-relaxed text-bone/50">
-                An epic historical fantasy screenplay inspired by the extraordinary
-                life, history, and mythology of one of Africa&apos;s most legendary
-                figures. Selected and awarded at international film festivals.
-              </p>
+              <p className="leading-relaxed text-bone/50">{film.description}</p>
 
+              {awards.length > 0 && (
               <div className="mt-8 space-y-4">
                 <p className="font-[family-name:var(--font-cinzel)] text-[9px] tracking-[0.3em] uppercase text-gold/50">
                   Awards & Recognition
                 </p>
                 {awards.map((award, i) => (
                   <motion.div
-                    key={award.name}
+                    key={`${award.name}-${award.achievement}`}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 + i * 0.15, duration: 0.6 }}
                     className="group flex items-center gap-4 border border-gold/[0.08] bg-black/30 p-4 transition-all duration-500 hover:border-gold/20"
                   >
+                    {award.image && (
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden">
                       <Image
                         src={award.image}
@@ -130,6 +120,7 @@ export function FilmSection() {
                       />
                       <div className="absolute inset-0 border border-gold/10" />
                     </div>
+                    )}
                     <div>
                       <p className="font-[family-name:var(--font-cinzel)] text-xs font-bold text-gold">
                         {award.name}
@@ -139,6 +130,7 @@ export function FilmSection() {
                   </motion.div>
                 ))}
               </div>
+              )}
             </div>
           </FadeIn>
         </div>

@@ -84,6 +84,7 @@ model Award {
   organisation String
   image        String?
   year         Int?
+  featured     Boolean @default(false)
   sortOrder    Int     @default(0)
 }
 
@@ -96,6 +97,8 @@ model Orisha {
   profileImage String
   domain       String?
   numeral      String?
+  summary      String?
+  featured     Boolean         @default(false)
   sortOrder    Int             @default(0)
   published    Boolean         @default(true)
   createdAt    DateTime        @default(now())
