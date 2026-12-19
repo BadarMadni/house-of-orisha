@@ -1,13 +1,14 @@
-"use client"
-
 import { BooksHero } from "@/components/books/BooksHero"
 import { BooksGrid } from "@/components/books/BooksGrid"
+import { getPublishedBooks } from "@/lib/content/books"
 
-export default function BooksPage() {
+export default async function BooksPage() {
+  const books = await getPublishedBooks()
+
   return (
     <>
       <BooksHero />
-      <BooksGrid />
+      <BooksGrid books={books} />
     </>
   )
 }

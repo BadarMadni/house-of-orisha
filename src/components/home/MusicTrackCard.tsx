@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { FadeIn } from "@/components/ui/FadeIn"
-import type { Track } from "@/data/music"
+import type { Track } from "@/types/content"
 
 interface MusicTrackCardProps {
   track: Track

@@ -1,11 +1,12 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath, updateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { fromZodError, type FormState } from "@/lib/admin/form-state"
 import { isUniqueViolation } from "@/lib/admin/validators"
+import { CONTENT_TAGS } from "@/lib/content/tags"
 import { parseMusicForm, type MusicInput } from "@/lib/admin/schemas/music"
 
 const SLUG_TAKEN: FormState = {
@@ -13,9 +14,9 @@ const SLUG_TAKEN: FormState = {
   fieldErrors: { slug: "This slug is already taken" },
 }
 
+/** Expire cached public music data so the site shows changes immediately. */
 function revalidateMusic() {
-  revalidatePath("/")
-  revalidatePath("/music")
+  updateTag(CONTENT_TAGS.music)
   revalidatePath("/admin/music")
 }
 

@@ -7,9 +7,9 @@ import { motion, useScroll, useTransform } from "framer-motion"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { RevealText } from "@/components/ui/RevealText"
 import { CornerFrame } from "@/components/ui/CornerFrame"
-import { books } from "@/data/books"
+import type { Book } from "@/types/content"
 
-export function BooksGrid() {
+export function BooksGrid({ books }: { books: Book[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,

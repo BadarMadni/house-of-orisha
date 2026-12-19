@@ -1,22 +1,23 @@
 import { Suspense } from "react"
-import { books } from "@/data/books"
-import { BookDetail } from "@/components/books/BookDetail"
 import { notFound } from "next/navigation"
+import { BookDetail } from "@/components/books/BookDetail"
+import { getBookBySlug, getPublishedBookSlugs } from "@/lib/content/books"
 
-export function generateStaticParams() {
-  return books.map((book) => ({ slug: book.slug }))
+export async function generateStaticParams() {
+  const slugs = await getPublishedBookSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
 async function BookContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const book = books.find((b) => b.slug === slug)
+  const book = await getBookBySlug(slug)
 
   if (!book) notFound()
 
   return <BookDetail book={book} />
 }
 
-export default function BookDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default function BookDetailPage({ params }: PageProps<"/books/[slug]">) {
   return (
     <Suspense>
       <BookContent params={params} />

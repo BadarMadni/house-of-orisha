@@ -6,7 +6,7 @@ import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { CornerFrame } from "@/components/ui/CornerFrame"
-import type { Book } from "@/data/books"
+import type { Book } from "@/types/content"
 
 export function BookDetail({ book }: { book: Book }) {
   const heroRef = useRef<HTMLElement>(null)
@@ -92,7 +92,7 @@ export function BookDetail({ book }: { book: Book }) {
 
               {/* CTA Buttons */}
               <div className="mt-8 flex flex-wrap gap-4">
-                {book.amazonLink !== "#" && (
+                {book.amazonLink && book.amazonLink !== "#" && (
                   <a
                     href={book.amazonLink}
                     target="_blank"

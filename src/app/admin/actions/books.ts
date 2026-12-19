@@ -1,11 +1,12 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath, updateTag } from "next/cache"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { fromZodError, type FormState } from "@/lib/admin/form-state"
 import { isUniqueViolation } from "@/lib/admin/validators"
+import { CONTENT_TAGS } from "@/lib/content/tags"
 import { parseBookForm, type BookInput } from "@/lib/admin/schemas/book"
 
 const SLUG_TAKEN: FormState = {
@@ -13,10 +14,9 @@ const SLUG_TAKEN: FormState = {
   fieldErrors: { slug: "This slug is already taken" },
 }
 
-function revalidateBooks(slug?: string) {
-  revalidatePath("/")
-  revalidatePath("/books")
-  if (slug) revalidatePath(`/books/${slug}`)
+/** Expire cached public book data so the site shows changes immediately. */
+function revalidateBooks() {
+  updateTag(CONTENT_TAGS.books)
   revalidatePath("/admin/books")
 }
 
@@ -45,7 +45,7 @@ export async function createBook(_prev: FormState, fd: FormData): Promise<FormSt
     if (isUniqueViolation(e)) return SLUG_TAKEN
     throw e
   }
-  revalidateBooks(parsed.data.slug)
+  revalidateBooks()
   redirect("/admin/books")
 }
 
@@ -67,8 +67,7 @@ export async function updateBook(id: string, _prev: FormState, fd: FormData): Pr
     if (isUniqueViolation(e)) return SLUG_TAKEN
     throw e
   }
-  revalidateBooks(existing.slug)
-  revalidateBooks(parsed.data.slug)
+  revalidateBooks()
   redirect("/admin/books")
 }
 
@@ -78,6 +77,6 @@ export async function deleteBook(id: string): Promise<{ error?: string }> {
   if (!book) return { error: "Already deleted." }
 
   await prisma.book.delete({ where: { id } })
-  revalidateBooks(book.slug)
+  revalidateBooks()
   return {}
 }
