@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import { connection } from "next/server"
 import { AuthCard } from "@/components/admin/auth/AuthCard"
 import { AuthLink } from "@/components/admin/auth/AuthLink"
 import { AuthNotice } from "@/components/admin/auth/AuthNotice"
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 async function ResetContent({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
+  await connection() // token check uses the current time — always render per request
   const { token } = await searchParams
   const value = typeof token === "string" ? token : undefined
   const admin = await findAdminByResetToken(value)

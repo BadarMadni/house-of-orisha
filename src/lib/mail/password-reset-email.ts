@@ -16,7 +16,7 @@ export async function sendPasswordResetEmail({ to, name, link, minutes }: ResetE
   const safeName = escape(name)
   const safeLink = escape(link)
 
-  await mailTransport().sendMail({
+  const info = await mailTransport().sendMail({
     from: MAIL_FROM(),
     to,
     subject: "Reset your House of Orisha admin password",
@@ -50,4 +50,5 @@ export async function sendPasswordResetEmail({ to, name, link, minutes }: ResetE
   </td></tr>
 </table></td></tr></table></body></html>`,
   })
+  return info.messageId
 }

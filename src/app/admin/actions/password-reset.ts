@@ -48,7 +48,8 @@ export async function requestPasswordReset(_prev: ResetRequestState, fd: FormDat
     const link = `${siteUrl()}/admin/reset-password?token=${token}`
     after(async () => {
       try {
-        await sendPasswordResetEmail({ to: admin.email, name: admin.name, link, minutes: RESET_TTL_MINUTES })
+        const id = await sendPasswordResetEmail({ to: admin.email, name: admin.name, link, minutes: RESET_TTL_MINUTES })
+        console.info("[password-reset] email sent:", id)
       } catch (e) {
         console.error("[password-reset] email failed:", e instanceof Error ? e.message : e)
       }
