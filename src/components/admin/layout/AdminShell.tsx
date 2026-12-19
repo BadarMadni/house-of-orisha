@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { Suspense, useEffect, useState, type ReactNode } from "react"
 import { Menu, X } from "lucide-react"
 import { SidebarNav } from "./SidebarNav"
 import { SidebarBrand } from "./SidebarBrand"
+import { SidebarNavFallback } from "./SidebarNavFallback"
 
 interface AdminShellProps {
   children: ReactNode
@@ -34,7 +35,9 @@ export function AdminShell({ children, account }: AdminShellProps) {
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-ash bg-charcoal lg:flex">
         <SidebarBrand />
-        <SidebarNav />
+        <Suspense fallback={<SidebarNavFallback />}>
+          <SidebarNav />
+        </Suspense>
         <div className="border-t border-ash p-3">{account}</div>
       </aside>
 
@@ -76,7 +79,9 @@ export function AdminShell({ children, account }: AdminShellProps) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <SidebarNav onNavigate={() => setOpen(false)} />
+            <Suspense fallback={<SidebarNavFallback />}>
+              <SidebarNav onNavigate={() => setOpen(false)} />
+            </Suspense>
             <div className="border-t border-ash p-3">{account}</div>
           </aside>
         </div>

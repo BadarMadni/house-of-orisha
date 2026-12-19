@@ -17,7 +17,7 @@ async function seedContent() {
     const data = {
       title: b.title, subtitle: b.subtitle, tagline: b.tagline, series: b.series,
       bookNumber: b.bookNumber, author: b.author, genre: b.genre,
-      description: b.shortDescription, coverImage: b.cover, amazonLink: b.amazonLink,
+      description: b.shortDescription, coverImage: b.cover, amazonLink: b.amazonLink === "#" ? null : b.amazonLink,
       luluLink: b.luluLink, featured: b.featured ?? false, sortOrder: i,
     }
     await prisma.book.upsert({ where: { slug: b.slug }, update: data, create: { slug: b.slug, ...data } })

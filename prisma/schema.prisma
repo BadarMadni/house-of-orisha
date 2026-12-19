@@ -30,7 +30,7 @@ model Book {
   genre            String
   description      String
   coverImage       String
-  amazonLink       String
+  amazonLink       String?
   luluLink         String?
   featured         Boolean       @default(false)
   published        Boolean       @default(true)
