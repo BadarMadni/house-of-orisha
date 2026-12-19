@@ -15,9 +15,11 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
 }
 
 async function ArticleContent({ params }: { params: Promise<{ slug: string }> }) {
-  const item = await getAnnouncementBySlug((await params).slug)
+  const { slug } = await params
+  const all = await getPublishedAnnouncements()
+  const item = all.find((a) => a.slug === slug)
   if (!item) notFound()
-  return <NewsArticle item={item} />
+  return <NewsArticle item={item} more={all.filter((a) => a.slug !== slug).slice(0, 3)} />
 }
 
 export default function NewsArticlePage({ params }: PageProps<"/news/[slug]">) {

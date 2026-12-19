@@ -32,11 +32,11 @@ export function NewsCard({ item }: { item: PublicAnnouncement }) {
             <time dateTime={item.date} className="text-[10px] tracking-[0.2em] uppercase text-gold/40">
               {formatDate(item.date)}
             </time>
-            <h3 className="mt-3 font-[family-name:var(--font-cinzel)] text-lg font-bold leading-snug text-bone transition-colors duration-300 group-hover:text-gold">
+            <h3 className="mt-3 font-[family-name:var(--font-cinzel)] text-lg font-bold leading-snug text-bone [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-gold">
               {item.title}
             </h3>
             <div className="mt-3 h-px w-12 bg-gradient-to-r from-gold/40 to-transparent" />
-            <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-bone/40">{item.excerpt}</p>
+            <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-bone/40 [overflow-wrap:anywhere]">{item.excerpt}</p>
             <div className="mt-5 flex items-center gap-2">
               <span className="font-[family-name:var(--font-cinzel)] text-[9px] tracking-[0.2em] uppercase text-gold/50 transition-colors group-hover:text-gold">
                 Read More
