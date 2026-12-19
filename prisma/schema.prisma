@@ -103,18 +103,8 @@ model Orisha {
   published    Boolean         @default(true)
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
-  gallery      OrishaGallery[]
   books        BookOrisha[]
   music        OrishaMusic[]
-}
-
-model OrishaGallery {
-  id        String @id @default(cuid())
-  orishaId  String
-  orisha    Orisha @relation(fields: [orishaId], references: [id], onDelete: Cascade)
-  imageUrl  String
-  altText   String @default("")
-  sortOrder Int    @default(0)
 }
 
 model BookOrisha {

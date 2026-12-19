@@ -20,7 +20,6 @@ async function EditOrishaForm({ params }: { params: Promise<{ id: string }> }) {
       include: {
         books: { select: { bookId: true } },
         music: { select: { musicId: true } },
-        gallery: { orderBy: { sortOrder: "asc" } },
       },
     }),
     bookOptions(),
@@ -28,7 +27,7 @@ async function EditOrishaForm({ params }: { params: Promise<{ id: string }> }) {
   ])
   if (!orisha) notFound()
 
-  const { books: ob, music: om, gallery, ...rest } = orisha
+  const { books: ob, music: om, ...rest } = orisha
   return (
     <OrishaForm
       action={updateOrisha.bind(null, orisha.id)}
@@ -36,7 +35,6 @@ async function EditOrishaForm({ params }: { params: Promise<{ id: string }> }) {
         ...rest,
         bookIds: ob.map((x) => x.bookId),
         musicIds: om.map((x) => x.musicId),
-        gallery: gallery.map((g) => ({ key: g.id, imageUrl: g.imageUrl, altText: g.altText })),
       }}
       books={books}
       music={music}

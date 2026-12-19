@@ -11,8 +11,7 @@ export async function OrishaList() {
   const rows = await prisma.orisha.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     select: {
-      id: true, name: true, epithet: true, profileImage: true, published: true, featured: true,
-      _count: { select: { gallery: true } },
+      id: true, name: true, epithet: true, domain: true, profileImage: true, published: true, featured: true,
     },
   })
 
@@ -25,7 +24,7 @@ export async function OrishaList() {
       items={rows.map((o) => ({
         id: o.id,
         title: `${o.name} — ${o.epithet}`,
-        subtitle: `${o._count.gallery} gallery image${o._count.gallery === 1 ? "" : "s"}`,
+        subtitle: o.domain ?? undefined,
         image: o.profileImage,
         badges: publishBadges(o.published, o.featured),
         editHref: `/admin/orisha/${o.id}`,

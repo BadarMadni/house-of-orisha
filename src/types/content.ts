@@ -69,3 +69,15 @@ export interface RadioConfig {
   tagline: string
   enabled: boolean
 }
+
+export interface PublicAnnouncement {
+  slug: string
+  title: string
+  category: string
+  /** ISO date string */
+  date: string
+  image?: string
+  excerpt: string
+  /** Plain-text paragraphs (split on blank lines) */
+  paragraphs: string[]
+}

@@ -18,15 +18,13 @@ function revalidateOrisha() {
   revalidatePath("/admin/orisha")
 }
 
-function toData({ bookIds, musicIds, gallery, ...rest }: OrishaInput) {
+function toData({ bookIds, musicIds, ...rest }: OrishaInput) {
   return {
     ...rest,
     domain: rest.domain ?? null,
-    numeral: rest.numeral ?? null,
     summary: rest.summary ?? null,
     books: { create: bookIds.map((bookId) => ({ bookId })) },
     music: { create: musicIds.map((musicId) => ({ musicId })) },
-    gallery: { create: gallery.map((g, i) => ({ imageUrl: g.imageUrl, altText: g.altText, sortOrder: i })) },
   }
 }
 
@@ -55,7 +53,6 @@ export async function updateOrisha(id: string, _prev: FormState, fd: FormData): 
     await prisma.$transaction([
       prisma.bookOrisha.deleteMany({ where: { orishaId: id } }),
       prisma.orishaMusic.deleteMany({ where: { orishaId: id } }),
-      prisma.orishaGallery.deleteMany({ where: { orishaId: id } }),
       prisma.orisha.update({ where: { id }, data: toData(parsed.data) }),
     ])
   } catch (e) {
