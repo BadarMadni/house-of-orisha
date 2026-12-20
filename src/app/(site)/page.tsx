@@ -6,7 +6,7 @@ import { MusicSection } from "@/components/home/MusicSection"
 import { HoorRadioSection } from "@/components/home/HoorRadioSection"
 import { NewsletterSection } from "@/components/home/NewsletterSection"
 import { getFeaturedBooks } from "@/lib/content/books"
-import { getPublishedTracks } from "@/lib/content/music"
+import { getHomepageTracks } from "@/lib/content/music"
 import { getFeaturedOrishas } from "@/lib/content/orisha"
 import { getFilmSpotlight } from "@/lib/content/films"
 import { getRadioSettings } from "@/lib/content/radio"
@@ -17,7 +17,7 @@ export default async function Home() {
     getFeaturedBooks(),
     getRadioSettings(),
     getFilmSpotlight(),
-    getPublishedTracks(),
+    getHomepageTracks(),
   ])
 
   return (
