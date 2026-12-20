@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { deleteOrisha } from "@/app/admin/actions/orisha"
 import { ContentList, EmptyState } from "@/components/admin/list/ContentList"
 import { DeleteButton } from "@/components/admin/list/DeleteButton"
 import { publishBadges } from "@/components/admin/list/StatusBadge"
@@ -28,7 +27,7 @@ export async function OrishaList() {
         image: o.profileImage,
         badges: publishBadges(o.published, o.featured),
         editHref: `/admin/orisha/${o.id}`,
-        deleteButton: <DeleteButton label={o.name} action={deleteOrisha.bind(null, o.id)} />,
+        deleteButton: <DeleteButton label={o.name} url={`/api/admin/orisha/${o.id}`} />,
       }))}
     />
   )

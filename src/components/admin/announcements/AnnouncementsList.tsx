@@ -1,7 +1,6 @@
 import { Megaphone } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { deleteAnnouncement } from "@/app/admin/actions/announcements"
 import { ContentList, EmptyState } from "@/components/admin/list/ContentList"
 import { DeleteButton } from "@/components/admin/list/DeleteButton"
 import { publishBadges, type Badge } from "@/components/admin/list/StatusBadge"
@@ -34,7 +33,7 @@ export async function AnnouncementsList() {
           icon: <Megaphone className="h-5 w-5 text-gold/60" aria-hidden />,
           badges,
           editHref: `/admin/announcements/${a.id}`,
-          deleteButton: <DeleteButton label={a.title} action={deleteAnnouncement.bind(null, a.id)} />,
+          deleteButton: <DeleteButton label={a.title} url={`/api/admin/announcements/${a.id}`} />,
         }
       })}
     />

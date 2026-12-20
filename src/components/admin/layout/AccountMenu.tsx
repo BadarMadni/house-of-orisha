@@ -1,5 +1,4 @@
-import { LogOut } from "lucide-react"
-import { logoutAction } from "@/app/admin/actions/auth"
+import { LogoutButton } from "./LogoutButton"
 import { getAdmin } from "@/lib/auth/session"
 
 /** Server component — reads the session, so render inside <Suspense>. */
@@ -19,16 +18,7 @@ export async function AccountMenu() {
         <p className="truncate text-sm text-bone">{admin.name}</p>
         <p className="truncate text-xs text-bone/40">{admin.email}</p>
       </div>
-      <form action={logoutAction}>
-        <button
-          type="submit"
-          aria-label="Sign out"
-          title="Sign out"
-          className="flex h-10 w-10 items-center justify-center rounded-md text-bone/50 transition-colors hover:bg-crimson/10 hover:text-crimson"
-        >
-          <LogOut className="h-4 w-4" />
-        </button>
-      </form>
+      <LogoutButton />
     </div>
   )
 }

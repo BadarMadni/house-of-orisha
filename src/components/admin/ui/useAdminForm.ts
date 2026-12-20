@@ -3,19 +3,15 @@
 import { useState, useTransition, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import type { FormState } from "@/lib/admin/form-state"
+import { api, formToJson, isSignedOut, type AdminEndpoint } from "@/lib/api/client"
 import { useToast } from "@/components/admin/toast/ToastProvider"
 
-type Action = (prev: FormState, fd: FormData) => Promise<FormState>
-
-const NETWORK_ERROR = "Could not save — check your connection and try again."
-
 /**
- * Submits an admin form through a server action.
+ * Submits an admin form to its REST endpoint as JSON.
  * - Success: green toast, then navigate to `doneHref`
  * - Failure: red toast + field errors; typed values stay in the form
- *   (manual submit means React never resets the form)
  */
-export function useAdminForm(action: Action, doneHref: string) {
+export function useAdminForm(endpoint: AdminEndpoint, doneHref: string) {
   const [state, setState] = useState<FormState>({})
   const [pending, startTransition] = useTransition()
   const router = useRouter()
@@ -23,23 +19,19 @@ export function useAdminForm(action: Action, doneHref: string) {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const fd = new FormData(e.currentTarget)
+    const body = formToJson(new FormData(e.currentTarget))
 
     startTransition(async () => {
-      let result: FormState
-      try {
-        result = await action(state, fd)
-      } catch {
-        result = { error: NETWORK_ERROR }
-      }
-
+      const result = await api(endpoint.method, endpoint.url, body)
       if (result.ok) {
         toast.success(result.message ?? "Saved successfully")
         router.push(doneHref)
+        router.refresh()
         return
       }
-      setState(result)
-      toast.error(result.error ?? "Something went wrong")
+      if (isSignedOut(result)) router.replace("/admin/login")
+      setState({ error: result.error, fieldErrors: result.fieldErrors })
+      toast.error(result.error)
     })
   }
 

@@ -1,18 +1,18 @@
 "use client"
 
-import { useActionState } from "react"
-import { requestPasswordReset, type ResetRequestState } from "@/app/admin/actions/password-reset"
+import { useState } from "react"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminButton } from "@/components/admin/ui/AdminButton"
 import { AuthLink } from "./AuthLink"
 import { AuthNotice } from "./AuthNotice"
+import { useAuthRequest } from "./useAuthRequest"
 
-const initialState: ResetRequestState = {}
-
+/** POST /api/admin/auth/forgot-password — same answer for any email. */
 export function ForgotPasswordForm() {
-  const [state, formAction, pending] = useActionState(requestPasswordReset, initialState)
+  const [sent, setSent] = useState(false)
+  const { onSubmit, pending, error } = useAuthRequest("/api/admin/auth/forgot-password", () => setSent(true))
 
-  if (state.sent) {
+  if (sent) {
     return (
       <div className="space-y-5 text-center">
         <AuthNotice tone="success">
@@ -25,7 +25,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <AdminInput
         label="Admin Email"
         name="email"
@@ -35,7 +35,7 @@ export function ForgotPasswordForm() {
         placeholder="you@houseoforisha.com"
       />
 
-      {state.error && <AuthNotice tone="error">{state.error}</AuthNotice>}
+      {error && <AuthNotice tone="error">{error}</AuthNotice>}
 
       <AdminButton type="submit" loading={pending} className="w-full">
         {pending ? "Sending…" : "Send Reset Link"}

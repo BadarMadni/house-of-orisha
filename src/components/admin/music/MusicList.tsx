@@ -1,7 +1,6 @@
 import { Music2 } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { deleteMusic } from "@/app/admin/actions/music"
 import { ContentList, EmptyState } from "@/components/admin/list/ContentList"
 import { DeleteButton } from "@/components/admin/list/DeleteButton"
 import { publishBadges, type Badge } from "@/components/admin/list/StatusBadge"
@@ -30,7 +29,7 @@ export async function MusicList() {
           icon: <Music2 className="h-5 w-5 text-gold/60" aria-hidden />,
           badges,
           editHref: `/admin/music/${t.id}`,
-          deleteButton: <DeleteButton label={t.title} action={deleteMusic.bind(null, t.id)} />,
+          deleteButton: <DeleteButton label={t.title} url={`/api/admin/music/${t.id}`} />,
         }
       })}
     />

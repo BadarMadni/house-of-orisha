@@ -1,28 +1,33 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import { Trash2 } from "lucide-react"
+import { api, isSignedOut } from "@/lib/api/client"
 import { useToast } from "@/components/admin/toast/ToastProvider"
 
 interface DeleteButtonProps {
   label: string
-  action: () => Promise<{ error?: string } | void>
+  /** REST endpoint, e.g. /api/admin/books/<id> — sent a DELETE */
+  url: string
 }
 
 /** Two-step inline confirm — no browser dialogs, works on touch. */
-export function DeleteButton({ label, action }: DeleteButtonProps) {
+export function DeleteButton({ label, url }: DeleteButtonProps) {
   const [confirming, setConfirming] = useState(false)
   const [pending, startTransition] = useTransition()
   const toast = useToast()
+  const router = useRouter()
 
   function handleDelete() {
     startTransition(async () => {
-      try {
-        const res = await action()
-        if (res && res.error) toast.error(`Could not delete "${label}": ${res.error}`)
-        else toast.success(`"${label}" deleted`)
-      } catch {
-        toast.error(`Could not delete "${label}". Please try again.`)
+      const res = await api("DELETE", url)
+      if (res.ok) {
+        toast.success(`"${label}" deleted`)
+        router.refresh()
+      } else {
+        if (isSignedOut(res)) router.replace("/admin/login")
+        toast.error(`Could not delete "${label}": ${res.error}`)
       }
       setConfirming(false)
     })

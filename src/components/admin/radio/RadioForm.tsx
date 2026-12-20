@@ -1,6 +1,5 @@
 "use client"
 
-import { updateRadio } from "@/app/admin/actions/radio"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminToggle } from "@/components/admin/ui/AdminToggle"
 import { FormActions, FormSection } from "@/components/admin/ui/FormLayout"
@@ -11,7 +10,7 @@ interface RadioFormProps {
 }
 
 export function RadioForm({ settings }: RadioFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(updateRadio, "/admin/radio")
+  const { state, pending, onSubmit, err } = useAdminForm({ method: "PUT", url: "/api/admin/radio" }, "/admin/radio")
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>

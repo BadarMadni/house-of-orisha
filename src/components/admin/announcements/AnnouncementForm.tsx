@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormState } from "@/lib/admin/form-state"
+import type { AdminEndpoint } from "@/lib/api/client"
 import { ANNOUNCEMENT_CATEGORIES } from "@/lib/admin/schemas/announcement"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminSelect } from "@/components/admin/ui/AdminSelect"
@@ -21,13 +21,14 @@ export interface AnnouncementFormValues {
 }
 
 interface AnnouncementFormProps {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>
+  /** REST endpoint the form is sent to (POST to create, PUT to update) */
+  endpoint: AdminEndpoint
   announcement?: AnnouncementFormValues
   today: string
 }
 
-export function AnnouncementForm({ action, announcement, today }: AnnouncementFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/announcements")
+export function AnnouncementForm({ endpoint, announcement, today }: AnnouncementFormProps) {
+  const { state, pending, onSubmit, err } = useAdminForm(endpoint, "/admin/announcements")
   const date = announcement ? announcement.publishDate.toISOString().slice(0, 10) : today
 
   return (

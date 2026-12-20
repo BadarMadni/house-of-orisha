@@ -4,7 +4,6 @@ import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { bookOptions, orishaOptions } from "@/lib/admin/queries"
-import { updateMusic } from "@/app/admin/actions/music"
 import { MusicForm } from "@/components/admin/music/MusicForm"
 import { PageHeader } from "@/components/admin/ui/PageHeader"
 import { ListSkeleton } from "@/components/admin/list/ContentList"
@@ -27,7 +26,7 @@ async function EditMusicForm({ params }: { params: Promise<{ id: string }> }) {
   const { books: tb, orishas: to, ...rest } = track
   return (
     <MusicForm
-      action={updateMusic.bind(null, track.id)}
+      endpoint={{ method: "PUT", url: `/api/admin/music/${track.id}` }}
       track={{ ...rest, bookIds: tb.map((x) => x.bookId), orishaIds: to.map((x) => x.orishaId) }}
       books={books}
       orishas={orishas}

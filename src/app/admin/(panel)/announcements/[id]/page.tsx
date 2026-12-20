@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { updateAnnouncement } from "@/app/admin/actions/announcements"
 import { AnnouncementForm } from "@/components/admin/announcements/AnnouncementForm"
 import { PageHeader } from "@/components/admin/ui/PageHeader"
 import { ListSkeleton } from "@/components/admin/list/ContentList"
@@ -18,7 +17,7 @@ async function EditAnnouncementForm({ params }: { params: Promise<{ id: string }
 
   return (
     <AnnouncementForm
-      action={updateAnnouncement.bind(null, announcement.id)}
+      endpoint={{ method: "PUT", url: `/api/admin/announcements/${announcement.id}` }}
       announcement={announcement}
       today={announcement.publishDate.toISOString().slice(0, 10)}
     />

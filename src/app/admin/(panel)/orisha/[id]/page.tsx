@@ -4,7 +4,6 @@ import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { bookOptions, musicOptions } from "@/lib/admin/queries"
-import { updateOrisha } from "@/app/admin/actions/orisha"
 import { OrishaForm } from "@/components/admin/orisha/OrishaForm"
 import { PageHeader } from "@/components/admin/ui/PageHeader"
 import { ListSkeleton } from "@/components/admin/list/ContentList"
@@ -30,7 +29,7 @@ async function EditOrishaForm({ params }: { params: Promise<{ id: string }> }) {
   const { books: ob, music: om, ...rest } = orisha
   return (
     <OrishaForm
-      action={updateOrisha.bind(null, orisha.id)}
+      endpoint={{ method: "PUT", url: `/api/admin/orisha/${orisha.id}` }}
       orisha={{
         ...rest,
         bookIds: ob.map((x) => x.bookId),

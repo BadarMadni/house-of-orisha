@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormState } from "@/lib/admin/form-state"
+import type { AdminEndpoint } from "@/lib/api/client"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminTextarea } from "@/components/admin/ui/AdminTextarea"
 import { AdminToggle } from "@/components/admin/ui/AdminToggle"
@@ -27,14 +27,15 @@ export interface OrishaFormValues {
 type Option = { id: string; label: string }
 
 interface OrishaFormProps {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>
+  /** REST endpoint the form is sent to (POST to create, PUT to update) */
+  endpoint: AdminEndpoint
   orisha?: OrishaFormValues
   books: Option[]
   music: Option[]
 }
 
-export function OrishaForm({ action, orisha, books, music }: OrishaFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/orisha")
+export function OrishaForm({ endpoint, orisha, books, music }: OrishaFormProps) {
+  const { state, pending, onSubmit, err } = useAdminForm(endpoint, "/admin/orisha")
   const v = (x: string | null | undefined) => x ?? ""
 
   return (

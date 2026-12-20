@@ -3,11 +3,21 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth/jwt"
 import { isSessionCurrent } from "@/lib/auth/session-version"
 
 /** Pages reachable without a session. */
-const PUBLIC_ADMIN_PATHS = new Set(["/admin/login", "/admin/forgot-password", "/admin/reset-password", "/admin/reset-password/done"])
+const PUBLIC_ADMIN_PATHS = new Set([
+  "/admin/login",
+  "/admin/forgot-password",
+  "/admin/reset-password",
+  "/admin/reset-password/done",
+  "/api/admin/auth/login",
+  "/api/admin/auth/logout",
+  "/api/admin/auth/forgot-password",
+  "/api/admin/auth/reset-password",
+])
 
 /**
- * First gate for /admin. Every admin page and server action ALSO calls
- * requireAdmin() — never rely on proxy alone for authorization.
+ * First gate for /admin pages and /api/admin endpoints. Every admin page
+ * calls requireAdmin() and every endpoint goes through adminRoute() —
+ * never rely on proxy alone for authorization.
  */
 
 export async function proxy(request: NextRequest) {
@@ -19,8 +29,11 @@ export async function proxy(request: NextRequest) {
   const session = claims && (await isSessionCurrent(claims)) ? claims : null
 
   if (!session && !isPublic) {
-    const url = new URL("/admin/login", request.url)
-    return NextResponse.redirect(url)
+    // APIs answer with JSON; pages send the browser to the login screen
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Please sign in again." }, { status: 401, headers: { "Cache-Control": "no-store" } })
+    }
+    return NextResponse.redirect(new URL("/admin/login", request.url))
   }
   if (session && isLogin) {
     return NextResponse.redirect(new URL("/admin", request.url))
@@ -35,5 +48,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*"],
 }
