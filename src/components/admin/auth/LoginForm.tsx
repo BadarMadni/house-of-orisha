@@ -1,19 +1,23 @@
 "use client"
 
-import { useActionState } from "react"
-import { loginAction, type LoginState } from "@/app/admin/actions/auth"
+import { useRouter } from "next/navigation"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminButton } from "@/components/admin/ui/AdminButton"
 import { AuthLink } from "./AuthLink"
 import { AuthNotice } from "./AuthNotice"
+import { useAuthRequest } from "./useAuthRequest"
 
-const initialState: LoginState = {}
-
+/** POST /api/admin/auth/login — the API sets the session cookie. */
 export function LoginForm() {
-  const [state, formAction, pending] = useActionState(loginAction, initialState)
+  const router = useRouter()
+  // refresh() re-renders the server components with the new session cookie
+  const { onSubmit, pending, error } = useAuthRequest("/api/admin/auth/login", () => {
+    router.replace("/admin")
+    router.refresh()
+  })
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <AdminInput
         label="Email"
         name="email"
@@ -31,7 +35,7 @@ export function LoginForm() {
         placeholder="••••••••"
       />
 
-      {state.error && <AuthNotice tone="error">{state.error}</AuthNotice>}
+      {error && <AuthNotice tone="error">{error}</AuthNotice>}
 
       <AdminButton type="submit" loading={pending} className="w-full">
         {pending ? "Signing in…" : "Sign In"}

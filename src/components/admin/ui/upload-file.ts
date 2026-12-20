@@ -1,8 +1,8 @@
-import { requestUpload } from "@/app/admin/actions/upload"
+import { api } from "@/lib/api/client"
 import { validateUpload, type UploadKind } from "@/lib/upload-rules"
 
 /**
- * 1. Ask the server for a presigned URL (auth + type/size checked there)
+ * 1. POST /api/admin/uploads for a presigned URL (auth + type/size checked there)
  * 2. PUT the file straight to R2 with progress reporting
  * Returns the public URL to store in the database.
  */
@@ -14,8 +14,13 @@ export async function uploadFile(
   const localProblem = validateUpload(kind, file.type, file.size)
   if (localProblem) throw new Error(localProblem)
 
-  const ticket = await requestUpload({ kind, contentType: file.type, size: file.size })
-  if (!ticket.ok) throw new Error(ticket.error)
+  const res = await api<{ uploadUrl: string; publicUrl: string }>("POST", "/api/admin/uploads", {
+    kind,
+    contentType: file.type,
+    size: file.size,
+  })
+  if (!res.ok) throw new Error(res.error)
+  const ticket = res.data
 
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest()

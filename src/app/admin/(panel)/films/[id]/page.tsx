@@ -4,7 +4,6 @@ import { notFound } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
 import { bookOptions } from "@/lib/admin/queries"
-import { updateFilm } from "@/app/admin/actions/films"
 import { FilmForm } from "@/components/admin/films/FilmForm"
 import { PageHeader } from "@/components/admin/ui/PageHeader"
 import { ListSkeleton } from "@/components/admin/list/ContentList"
@@ -29,7 +28,7 @@ async function EditFilmForm({ params }: { params: Promise<{ id: string }> }) {
     featured: a.featured,
   }))
 
-  return <FilmForm action={updateFilm.bind(null, film.id)} film={{ ...film, awards }} books={books} />
+  return <FilmForm endpoint={{ method: "PUT", url: `/api/admin/films/${film.id}` }} film={{ ...film, awards }} books={books} />
 }
 
 export default function EditFilmPage({ params }: PageProps<"/admin/films/[id]">) {

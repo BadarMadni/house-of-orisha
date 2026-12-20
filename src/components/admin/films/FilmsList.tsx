@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { deleteFilm } from "@/app/admin/actions/films"
 import { ContentList, EmptyState } from "@/components/admin/list/ContentList"
 import { DeleteButton } from "@/components/admin/list/DeleteButton"
 import { publishBadges } from "@/components/admin/list/StatusBadge"
@@ -26,7 +25,7 @@ export async function FilmsList() {
         image: f.posterImage,
         badges: publishBadges(f.published),
         editHref: `/admin/films/${f.id}`,
-        deleteButton: <DeleteButton label={f.title} action={deleteFilm.bind(null, f.id)} />,
+        deleteButton: <DeleteButton label={f.title} url={`/api/admin/films/${f.id}`} />,
       }))}
     />
   )

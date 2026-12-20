@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormState } from "@/lib/admin/form-state"
+import type { AdminEndpoint } from "@/lib/api/client"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminTextarea } from "@/components/admin/ui/AdminTextarea"
 import { AdminToggle } from "@/components/admin/ui/AdminToggle"
@@ -32,14 +32,15 @@ export interface BookFormValues {
 type Option = { id: string; label: string }
 
 interface BookFormProps {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>
+  /** REST endpoint the form is sent to (POST to create, PUT to update) */
+  endpoint: AdminEndpoint
   book?: BookFormValues
   orishas: Option[]
   music: Option[]
 }
 
-export function BookForm({ action, book, orishas, music }: BookFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/books")
+export function BookForm({ endpoint, book, orishas, music }: BookFormProps) {
+  const { state, pending, onSubmit, err } = useAdminForm(endpoint, "/admin/books")
   const v = (x: string | null | undefined) => x ?? ""
 
   return (

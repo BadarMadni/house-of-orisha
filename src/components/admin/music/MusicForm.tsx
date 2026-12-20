@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormState } from "@/lib/admin/form-state"
+import type { AdminEndpoint } from "@/lib/api/client"
 import { MUSIC_CATEGORIES } from "@/lib/admin/schemas/music"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminToggle } from "@/components/admin/ui/AdminToggle"
@@ -26,14 +26,15 @@ export interface MusicFormValues {
 type Option = { id: string; label: string }
 
 interface MusicFormProps {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>
+  /** REST endpoint the form is sent to (POST to create, PUT to update) */
+  endpoint: AdminEndpoint
   track?: MusicFormValues
   books: Option[]
   orishas: Option[]
 }
 
-export function MusicForm({ action, track, books, orishas }: MusicFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/music")
+export function MusicForm({ endpoint, track, books, orishas }: MusicFormProps) {
+  const { state, pending, onSubmit, err } = useAdminForm(endpoint, "/admin/music")
   const v = (x: string | null | undefined) => x ?? ""
 
   return (

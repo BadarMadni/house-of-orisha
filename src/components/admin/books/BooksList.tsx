@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/auth/session"
-import { deleteBook } from "@/app/admin/actions/books"
 import { ContentList, EmptyState } from "@/components/admin/list/ContentList"
 import { DeleteButton } from "@/components/admin/list/DeleteButton"
 import { publishBadges } from "@/components/admin/list/StatusBadge"
@@ -26,7 +25,7 @@ export async function BooksList() {
         image: b.coverImage,
         badges: publishBadges(b.published, b.featured),
         editHref: `/admin/books/${b.id}`,
-        deleteButton: <DeleteButton label={b.title} action={deleteBook.bind(null, b.id)} />,
+        deleteButton: <DeleteButton label={b.title} url={`/api/admin/books/${b.id}`} />,
       }))}
     />
   )

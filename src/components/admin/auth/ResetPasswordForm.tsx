@@ -1,15 +1,19 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
-import { resetPassword, type ResetPasswordState } from "@/app/admin/actions/password-reset"
+import { useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminButton } from "@/components/admin/ui/AdminButton"
 import { AuthNotice } from "./AuthNotice"
+import { useAuthRequest } from "./useAuthRequest"
 
-const initialState: ResetPasswordState = {}
-
+/** POST /api/admin/auth/reset-password with the emailed single-use token. */
 export function ResetPasswordForm({ token }: { token: string }) {
-  const [state, formAction, pending] = useActionState(resetPassword, initialState)
+  const router = useRouter()
+  // Separate page: this one would now show "expired" for the burnt token
+  const { onSubmit, pending, error, fieldErrors } = useAuthRequest("/api/admin/auth/reset-password", () =>
+    router.replace("/admin/reset-password/done"),
+  )
 
   // Remove the token from the address bar / history once the page has it
   useEffect(() => {
@@ -17,7 +21,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }, [])
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <input type="hidden" name="token" value={token} />
       <AdminInput
         label="New Password"
@@ -26,7 +30,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         autoComplete="new-password"
         required
         hint="At least 8 characters"
-        error={state.fieldErrors?.password}
+        error={fieldErrors.password}
       />
       <AdminInput
         label="Confirm Password"
@@ -34,10 +38,10 @@ export function ResetPasswordForm({ token }: { token: string }) {
         type="password"
         autoComplete="new-password"
         required
-        error={state.fieldErrors?.confirm}
+        error={fieldErrors.confirm}
       />
 
-      {state.error && <AuthNotice tone="error">{state.error}</AuthNotice>}
+      {error && <AuthNotice tone="error">{error}</AuthNotice>}
 
       <AdminButton type="submit" loading={pending} className="w-full">
         {pending ? "Saving…" : "Set New Password"}

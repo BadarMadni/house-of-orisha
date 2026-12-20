@@ -1,6 +1,6 @@
 "use client"
 
-import type { FormState } from "@/lib/admin/form-state"
+import type { AdminEndpoint } from "@/lib/api/client"
 import { FILM_STATUSES } from "@/lib/admin/schemas/film"
 import { AdminInput } from "@/components/admin/ui/AdminInput"
 import { AdminSelect } from "@/components/admin/ui/AdminSelect"
@@ -26,13 +26,14 @@ export interface FilmFormValues {
 }
 
 interface FilmFormProps {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>
+  /** REST endpoint the form is sent to (POST to create, PUT to update) */
+  endpoint: AdminEndpoint
   film?: FilmFormValues
   books: { id: string; label: string }[]
 }
 
-export function FilmForm({ action, film, books }: FilmFormProps) {
-  const { state, pending, onSubmit, err } = useAdminForm(action, "/admin/films")
+export function FilmForm({ endpoint, film, books }: FilmFormProps) {
+  const { state, pending, onSubmit, err } = useAdminForm(endpoint, "/admin/films")
   const awardError = Object.entries(state.fieldErrors ?? {}).find(([k]) => k.startsWith("awards"))?.[1]
 
   return (
