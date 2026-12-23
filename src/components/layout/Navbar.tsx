@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { navLinks } from "@/data/navigation"
+import { CartButton } from "@/components/cart/CartButton"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -23,9 +24,7 @@ export function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-          scrolled
-            ? "bg-obsidian/90 backdrop-blur-xl border-b border-gold/10"
-            : "bg-transparent"
+          scrolled ? "bg-obsidian/90 backdrop-blur-xl border-b border-gold/10" : "bg-transparent"
         }`}
       >
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
@@ -42,36 +41,36 @@ export function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <div className="hidden items-center gap-4 xl:flex 2xl:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-[family-name:var(--font-cinzel)] text-[11px] tracking-[0.2em] uppercase text-bone/70 transition-colors duration-300 hover:text-gold"
+                className="whitespace-nowrap font-[family-name:var(--font-cinzel)] text-[10px] tracking-[0.15em] uppercase text-bone/70 transition-colors duration-300 hover:text-gold 2xl:text-[11px] 2xl:tracking-[0.2em]"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="relative z-50 flex flex-col gap-1.5 p-2 lg:hidden"
-            aria-label="Toggle menu"
-          >
-            <motion.span
-              animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-              className="block h-px w-6 bg-gold"
-            />
-            <motion.span
-              animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="block h-px w-6 bg-gold"
-            />
-            <motion.span
-              animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-              className="block h-px w-6 bg-gold"
-            />
-          </button>
+          <div className="flex items-center gap-1 xl:ml-4">
+            <CartButton />
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="relative z-50 flex flex-col gap-1.5 p-2 xl:hidden"
+              aria-label="Toggle menu"
+            >
+              <motion.span
+                animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+                className="block h-px w-6 bg-gold"
+              />
+              <motion.span animate={isOpen ? { opacity: 0 } : { opacity: 1 }} className="block h-px w-6 bg-gold" />
+              <motion.span
+                animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+                className="block h-px w-6 bg-gold"
+              />
+            </button>
+          </div>
         </nav>
       </motion.header>
 
