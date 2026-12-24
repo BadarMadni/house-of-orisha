@@ -1,5 +1,6 @@
 import "server-only"
 import type { Cart, CartLine, Money, Product, ProductCard, ProductPage, ShopImage } from "./types"
+import { sortOptionValues } from "./sort-options"
 
 /* Raw Storefront API shapes (only the fields we query) */
 type Edges<T> = { edges: { node: T }[] }
@@ -89,7 +90,7 @@ export function toProduct(p: RawProduct): Product {
     ...toCard(p),
     description: p.description,
     images,
-    options: p.options.map((o) => ({ name: o.name, values: o.optionValues.map((v) => v.name) })),
+    options: p.options.map((o) => ({ name: o.name, values: sortOptionValues(o.optionValues.map((v) => v.name)) })),
     variants: nodes(p.variants).map((v) => ({
       id: v.id,
       title: v.title,

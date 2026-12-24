@@ -21,6 +21,8 @@ import { PAGE_SIZE } from "./validate"
  */
 
 export const SHOPIFY_TAG = "shopify:products"
+// "frontpage" is Shopify's built-in "Home page" collection, not a real category
+const HIDDEN_COLLECTIONS = new Set(["frontpage"])
 const EMPTY_PAGE: ProductPage = { products: [], hasNextPage: false, endCursor: null }
 
 export type ProductFilter = { search?: string; collection?: string; after?: string }
@@ -55,7 +57,9 @@ export async function getCollections(): Promise<Collection[]> {
   if (!isShopifyConfigured()) return []
 
   const d = await shopifyFetch<{ collections: { edges: { node: Collection }[] } }>(COLLECTIONS_QUERY)
-  return d.collections.edges.map((e) => ({ handle: e.node.handle, title: e.node.title }))
+  return d.collections.edges
+    .filter((e) => !HIDDEN_COLLECTIONS.has(e.node.handle))
+    .map((e) => ({ handle: e.node.handle, title: e.node.title }))
 }
 
 export async function getProduct(handle: string): Promise<Product | null> {
