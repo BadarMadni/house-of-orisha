@@ -14,7 +14,8 @@ type Props = { profile: Profile; onProfile: (p: Profile) => void; onSignedOut: (
 /** Signed-in view: greeting, tabs and the active panel. */
 export function AccountDashboard({ profile, onProfile, onSignedOut }: Props) {
   const [tab, setTab] = useState<TabId>("orders")
-  const name = profile.firstName || profile.displayName || "Friend"
+  // displayName falls back to the email, which is already shown below the heading
+  const name = profile.firstName || "Friend"
 
   return (
     <div>

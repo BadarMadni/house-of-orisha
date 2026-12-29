@@ -39,14 +39,18 @@ export function AddressCard({ address, busy, confirming, onEdit, onDelete, onMak
             Make Default
           </button>
         )}
-        <button
-          type="button"
-          onClick={onDelete}
-          disabled={busy}
-          className={`${textButton} ${confirming ? "!text-red-400" : "hover:!text-red-400"}`}
-        >
-          {confirming ? "Tap again to delete" : "Delete"}
-        </button>
+        {address.isDefault ? (
+          <span className="text-xs text-bone/35">Make another address default to remove this one.</span>
+        ) : (
+          <button
+            type="button"
+            onClick={onDelete}
+            disabled={busy}
+            className={`${textButton} ${confirming ? "!text-red-400" : "hover:!text-red-400"}`}
+          >
+            {confirming ? "Tap again to delete" : "Delete"}
+          </button>
+        )}
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 /** Customer Account API (2026-10) operations. Variables are always passed separately. */
 
-const ADDRESS = `id firstName lastName company address1 address2 city zoneCode countryCode zip phoneNumber formatted`
+const ADDRESS = `id firstName lastName company address1 address2 city zoneCode countryCode zip phoneNumber formatted(withName: true, withCompany: true)`
 const MONEY = `amount currencyCode`
 
 export const PROFILE_QUERY = `query Profile {
@@ -29,7 +29,7 @@ export const ORDER_QUERY = `query Order($id: ID!) {
     id name processedAt financialStatus fulfillmentStatus cancelledAt
     totalPrice { ${MONEY} } subtotal { ${MONEY} } totalShipping { ${MONEY} }
     totalTax { ${MONEY} } totalRefunded { ${MONEY} }
-    shippingAddress { formatted }
+    shippingAddress { formatted(withName: true) }
     lineItems(first: 100) {
       nodes { title variantTitle quantity image { url altText } totalPrice { ${MONEY} } }
     }
