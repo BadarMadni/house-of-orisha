@@ -6,6 +6,7 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { navLinks } from "@/data/navigation"
 import { CartButton } from "@/components/cart/CartButton"
+import { AccountButton } from "@/components/account/AccountButton"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -54,6 +55,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-1 xl:ml-4">
+            <AccountButton />
             <CartButton />
             <button
               onClick={() => setIsOpen(!isOpen)}

@@ -5,3 +5,7 @@ public/books/
 public/bg-tribal-global.png
 public/bg-tribal-global.webp
 .wrangler/
+
+# Secrets and local-only settings never upload; production uses Vercel env vars
+.env
+.env.*
