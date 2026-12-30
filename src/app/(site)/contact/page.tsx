@@ -7,16 +7,9 @@ import { CornerFrame } from "@/components/ui/CornerFrame"
 import { FadeIn } from "@/components/ui/FadeIn"
 import { StatusModal } from "@/components/ui/StatusModal"
 import { contactInfo } from "@/data/navigation"
+import { CONTACT_CATEGORIES } from "@/lib/contact/validate"
 
-const categories = [
-  "General Inquiries",
-  "Publishing",
-  "Film & Television",
-  "Press / Media",
-  "Licensing",
-  "Business Partnerships",
-  "Collaborations",
-]
+const categories = CONTACT_CATEGORIES
 
 export default function ContactPage() {
   const heroRef = useRef<HTMLElement>(null)
@@ -25,7 +18,7 @@ export default function ContactPage() {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
 
-  const [form, setForm] = useState({ name: "", email: "", category: categories[0], message: "" })
+  const [form, setForm] = useState({ name: "", email: "", category: categories[0], message: "", website: "" })
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -39,7 +32,7 @@ export default function ContactPage() {
       })
       if (!res.ok) throw new Error("Failed")
       setStatus("sent")
-      setForm({ name: "", email: "", category: categories[0], message: "" })
+      setForm({ name: "", email: "", category: categories[0], message: "", website: "" })
     } catch {
       setStatus("error")
     }
@@ -152,6 +145,14 @@ export default function ContactPage() {
                   <div>
                     <label className="mb-1.5 block text-[9px] tracking-[0.2em] uppercase text-gold/50 sm:text-[10px]">Message</label>
                     <textarea rows={5} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${inputClass} resize-none`} placeholder="Your message..." />
+                  </div>
+
+                  {/* Honeypot: hidden from people, bots fill it and the server drops the message */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label>
+                      Website
+                      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+                    </label>
                   </div>
 
                   <button
