@@ -2,19 +2,18 @@
 
 import { motion, useScroll, useTransform } from "framer-motion"
 import Image from "next/image"
-import { useRef, useEffect, useState } from "react"
+import { useRef } from "react"
+import { useIsClient } from "@/hooks/useIsClient"
 import { MagneticButton } from "@/components/ui/MagneticButton"
 import { EmberParticles } from "@/components/home/EmberParticles"
 
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useIsClient()
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   })
-
-  useEffect(() => setMounted(true), [])
 
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.2])

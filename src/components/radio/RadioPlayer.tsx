@@ -14,6 +14,21 @@ interface NowPlaying {
   artwork?: string
 }
 
+async function loadNowPlaying(): Promise<NowPlaying | null> {
+  try {
+    const res = await fetch(NOW_PLAYING_URL)
+    if (!res.ok) return null
+    const data = await res.json()
+    return {
+      title: data.title || data.song || "HOOR RADIO",
+      artist: data.artist || data.dj || "Live Broadcast",
+      artwork: data.artwork || data.cover || "",
+    }
+  } catch {
+    return null
+  }
+}
+
 export function RadioPlayer({ streamUrl: HLS_URL }: { streamUrl: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const hlsRef = useRef<Hls | null>(null)
@@ -22,24 +37,19 @@ export function RadioPlayer({ streamUrl: HLS_URL }: { streamUrl: string }) {
   const [nowPlaying, setNowPlaying] = useState<NowPlaying>({})
   const [isLoading, setIsLoading] = useState(false)
 
-  const fetchNowPlaying = useCallback(async () => {
-    try {
-      const res = await fetch(NOW_PLAYING_URL)
-      if (!res.ok) return
-      const data = await res.json()
-      setNowPlaying({
-        title: data.title || data.song || "HOOR RADIO",
-        artist: data.artist || data.dj || "Live Broadcast",
-        artwork: data.artwork || data.cover || "",
-      })
-    } catch { /* silent */ }
-  }, [])
-
   useEffect(() => {
-    fetchNowPlaying()
-    const interval = setInterval(fetchNowPlaying, 15000)
-    return () => clearInterval(interval)
-  }, [fetchNowPlaying])
+    let active = true
+    const refresh = () =>
+      loadNowPlaying().then((data) => {
+        if (active && data) setNowPlaying(data)
+      })
+    refresh()
+    const interval = setInterval(refresh, 15000)
+    return () => {
+      active = false
+      clearInterval(interval)
+    }
+  }, [])
 
   const initHls = useCallback(() => {
     const audio = audioRef.current
@@ -112,6 +122,7 @@ export function RadioPlayer({ streamUrl: HLS_URL }: { streamUrl: string }) {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           onClick={togglePlay}
+          aria-label={isPlaying ? "Pause HOOR Radio" : "Play HOOR Radio"}
           className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-gold/40 bg-gold/10 transition-all duration-500 hover:border-gold hover:bg-gold/20 sm:h-24 sm:w-24"
         >
           {isLoading ? (
