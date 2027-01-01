@@ -86,7 +86,7 @@ export function BookDetail({ book }: { book: Book }) {
               </div>
 
               {/* Description */}
-              <p className="mt-5 max-w-lg text-sm leading-relaxed text-bone/55 md:text-base">
+              <p className="mt-5 max-w-lg whitespace-pre-line text-sm leading-relaxed text-bone/55 md:text-base">
                 {book.shortDescription}
               </p>
 
